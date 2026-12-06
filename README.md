@@ -14,6 +14,7 @@
 |---|---|
 | [`data/`](data/) | ブレストアイデアのデータセット（12テーマ・450件） |
 | [`skill/nagasaki-brainstorm-ideas/`](skill/nagasaki-brainstorm-ideas/) | データをヒントに生成AIが一緒にブレストするスキル |
+| [`mcp-remote/`](mcp-remote/) | データをAIからツールとして呼び出すためのMCPサーバー |
 | [`contribute/`](contribute/) | ワークショップのアイデアを投稿するためのガイドとテンプレート |
 
 ## データを使う
@@ -58,6 +59,24 @@ https://raw.githubusercontent.com/foot737/brainstorm-ideas/main/data/brainstorm_
 python3 skill/nagasaki-brainstorm-ideas/scripts/pick_ideas.py "商店街を盛り上げたい 商店 街 にぎわい"
 python3 skill/nagasaki-brainstorm-ideas/scripts/pick_ideas.py --list-themes
 ```
+
+## MCPサーバーで使う
+
+MCPに対応したアプリから、データをツールとして直接呼び出せます。使えるツールは `get_brainstorm_hints`（ブレストのヒント）、`search_ideas`（アイデアの検索）、`list_themes`（テーマの一覧）の3つと、プロンプト `brainstorm` です。
+
+### URLを登録するだけ
+
+```
+https://mcp-remote.foot737.workers.dev/mcp
+```
+
+Claude ではカスタムコネクタとして、このURLを追加するだけで使えます。インストールや認証の設定は不要です。Claude Code の場合は次のとおりです。
+
+```bash
+claude mcp add --transport http brainstorm-ideas https://mcp-remote.foot737.workers.dev/mcp
+```
+
+詳しくは [`mcp-remote/README.md`](mcp-remote/README.md) を参照してください。
 
 ## アイデアを投稿する
 
